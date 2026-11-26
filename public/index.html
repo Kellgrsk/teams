@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams - Entrar</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  /* =========================================
+   RESET E TIPOGRAFIA MODERNA
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top right, #0f172a, #050508 70%);
+  color: #f8fafc;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* =========================================
+   PÁGINA DE LOGIN (index.html)
+   ========================================= */
+body.login-body {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 20% 20%, #172554 0%, #050508 55%),
+              radial-gradient(circle at 80% 80%, #1e1b4b 0%, #050508 60%);
+}
+
+.login-box {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 42px 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  text-align: center;
+  width: 90%;
+  max-width: 390px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8),
+              0 0 30px rgba(37, 99, 235, 0.15);
+  animation: slideUp 0.4s ease-out;
+}
+
+.badge-azul {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.45);
+}
+
+.login-box h2 {
+  margin: 16px 0 6px;
+  font-size: 1.6rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #ffffff, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-box p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* Seletor de Foto de Perfil */
+.avatar-upload {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-upload label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+}
+
+#preview-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #3b82f6;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avatar-upload label:hover #preview-avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.65);
+}
+
+.avatar-upload span {
+  font-size: 0.82rem;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background-color: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-box input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.login-box button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.login-box button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL DO CHAT (talk.html)
+   ========================================= */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra Lateral */
+.sidebar {
+  width: 260px;
+  background: rgba(13, 17, 28, 0.92);
+  border-right: 1px solid rgba(59, 130, 246, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.canais-lista {
+  list-style: none;
+  padding: 18px 12px;
+}
+
+.canais-lista li {
+  padding: 11px 16px;
+  border-radius: 10px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.canais-lista li:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #e2e8f0;
+}
+
+.canais-lista li.ativo {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.25), rgba(37, 99, 235, 0.05));
+  border-left: 3px solid #3b82f6;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Área do Chat */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #090c14;
+}
+
+.chat-header {
+  padding: 16px 26px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h3 {
+  font-size: 1.1rem;
+  color: #f1f5f9;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3b82f6;
+}
+
+.status-online {
+  font-size: 0.9rem;
+  color: #34d399;
+  font-weight: 600;
+}
+
+#btn-sair {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#btn-sair:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+/* =========================================
+   ÁREA DE MENSAGENS E BALÕES
+   ========================================= */
+#mensagens {
+  flex: 1;
+  list-style: none;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Scrollbar personalizada */
+#mensagens::-webkit-scrollbar {
+  width: 6px;
+}
+
+#mensagens::-webkit-scrollbar-thumb {
+  background-color: rgba(59, 130, 246, 0.3);
+  border-radius: 10px;
+}
+
+#mensagens li.linha-msg {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 72%;
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mensagens li.minha-linha {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+#mensagens li.outra-linha {
+  align-self: flex-start;
+}
+
+.avatar-chat {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(59, 130, 246, 0.5);
+}
+
+.balao {
+  display: flex;
+  flex-direction: column;
+  min-width: 115px;
+  padding: 11px 15px;
+  border-radius: 16px;
+  word-wrap: break-word;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Balão de outros usuários */
+.balao.outra-mensagem {
+  background-color: #161e31;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-bottom-left-radius: 4px;
+}
+
+/* Meu balão (Degradê Azul Elétrico) */
+.balao.minha-mensagem {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border-bottom-right-radius: 4px;
+}
+
+.msg-nome {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-bottom: 4px;
+}
+
+.minha-mensagem .msg-nome {
+  color: #bfdbfe;
+}
+
+.msg-texto {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.msg-imagem {
+  max-width: 100%;
+  max-height: 270px;
+  border-radius: 10px;
+  margin-top: 5px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.msg-hora {
+  font-size: 0.68rem;
+  color: rgba(226, 232, 240, 0.65);
+  align-self: flex-end;
+  margin-top: 5px;
+}
+
+/* =========================================
+   BARRA DE ENVIO INFERIOR
+   ========================================= */
+#form {
+  display: flex;
+  padding: 16px 24px;
+  background: rgba(15, 23, 42, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-anexo {
+  background-color: #1e293b;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.btn-anexo:hover {
+  background-color: #2563eb;
+  transform: scale(1.05);
+}
+
+#input {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+#form button {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+#form button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   ANIMAÇÕES
+   ========================================= */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   AVATARES EM CÍRCULO NA BARRA LATERAL
+   ========================================= */
+.secao-participantes {
+  margin-top: 12px;
+  padding: 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.secao-participantes h4 {
+  font-size: 0.72rem;
+  color: #64748b;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+  padding-left: 6px;
+  text-transform: uppercase;
+}
+
+#lista-participantes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-participante {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s;
+}
+
+.item-participante:hover {
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 38px !important;
+  height: 38px !important;
+  flex-shrink: 0;
+}
+
+.avatar-wrapper img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #3b82f6;
+  display: block;
+}
+
+.bolinha-verde {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background-color: #10b981;
+  border: 2px solid #0d111c;
+  border-radius: 50%;
+}
+
+.nome-participante {
+  font-size: 0.92rem;
+  color: #f1f5f9;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-voltar {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-voltar:hover {
+  background-color: #2563eb;
+}
+
+
+</style>
+  </head>
+ <body class="login-body">
+
+  <div class="login-box">
+    <span class="badge-azul">T</span>
+    <h2>Teams Startup</h2>
+    <p>Personalize seu perfil para entrar no chat</p>
+
+    <div class="avatar-upload">
+      <label for="input-avatar" title="Escolher foto de perfil">
+        <img id="preview-avatar" src="https://flaticon.com" alt="Avatar" />
+        <span>📷 Alterar foto</span>
+      </label>
+      <input type="file" id="input-avatar" accept="image/*" style="display: none;" />
+    </div>
+
+    <form id="form-login">
+      <input id="input-nome" type="text" placeholder="Seu nome (ex: Lucas, Mariana...)" required autocomplete="off" />
+      <button type="submit">Entrar no Chat</button>
+    </form>
+  </div>
+
+  <script>
+    const inputAvatar = document.getElementById('input-avatar');
+    const previewAvatar = document.getElementById('preview-avatar');
+    let fotoBase64 = 'https://flaticon.com';
+
+    inputAvatar.addEventListener('change', function() {
+      const arquivo = this.files[0];
+      if (!arquivo) return;
+
+      const leitor = new FileReader();
+      leitor.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 100;
+          canvas.height = 100;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 100, 100);
+          fotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+          previewAvatar.src = fotoBase64;
+        };
+        img.src = e.target.result;
+      };
+      leitor.readAsDataURL(arquivo);
+    });
+
+    document.getElementById('form-login').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('input-nome').value.trim();
+
+      if (nome) {
+        // Gera um ID único para esta sessão (impede conflito de nomes iguais)
+        const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+        sessionStorage.setItem('userIdTeams', userId);
+        sessionStorage.setItem('usuarioTeams', nome);
+        sessionStorage.setItem('avatarTeams', fotoBase64);
+        window.location.href = 'talk.html';
+      }
+    });
+  </script>
+
+ 
+  </body>
+</html>
